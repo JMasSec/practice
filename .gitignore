@@ -1,0 +1,61 @@
+# .gitignore for practice: files Git should never track.
+#
+# practice holds algorithm solutions (Python and JavaScript), lab write-ups
+# and code-review notes. This keeps out secrets, raw lab captures and the
+# caches your tools leave behind.
+#
+# Rules of the format:
+#   - A comment must be on its own line. Text after a pattern on the same
+#     line becomes part of the pattern and silently breaks it.
+#   - A trailing slash (name/) matches folders only.
+#   - A pattern with no slash at the start matches at any depth.
+#   - A leading ! brings back something an earlier line ignored.
+
+# ------------------------------------------------------------------
+# Secrets
+# ------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------------------------------
+# Raw lab captures
+# ------------------------------------------------------------------
+# HAR files, Burp project files and packet captures record whole requests,
+# including cookies, session tokens and passwords. Even from a lab app,
+# that's a bad habit to publish, and the same files from a real system
+# would be a breach. Keep captures in ~/lab. Write up what matters in
+# Markdown, with tokens shortened (eyJhbGci...).
+*.har
+*.burp
+*.pcap
+*.pcapng
+
+# ------------------------------------------------------------------
+# Python
+# ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ------------------------------------------------------------------
+# JavaScript
+# ------------------------------------------------------------------
+# Installed packages. Rebuild with `pnpm install`; never commit them.
+node_modules/
+coverage/
+
+# ------------------------------------------------------------------
+# Editors and operating systems
+# ------------------------------------------------------------------
+# Keep the shared no-AI settings file, ignore the rest of .vscode.
+# It has to be .vscode/* (not .vscode/) for the ! line to work.
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
